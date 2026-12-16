@@ -30,7 +30,9 @@ jobs:
         with:
           submodules: recursive
       - name: Obtain necessary packages
-        run: sudo apt install -y build-essential qt6-base-dev qtchooser qmake6 qt6-base-dev-tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential qt6-base-dev qtchooser qmake6 qt6-base-dev-tools
     
       - name: Build
         working-directory: ${{env.SOURCE_DIR}}
